@@ -36,6 +36,15 @@
             line-height: 1.5;
             padding: 0 8px;
         }
+        .countdown-box {
+            font-size: 15px;
+            font-weight: 600;
+            color: #38bdf8;
+            background-color: #26292e;
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #1a91d6;
+        }
         .profile-circle {
             width: 240px;
             height: 240px;
@@ -100,13 +109,18 @@
         <!-- Top Gujarati Headline -->
         <p class="top-heading">"પ્રોફેશનલ મહિલા સાથે મળી માણો, મને ટેલિગ્રામ કરો."</p>
 
+        <!-- 5 Second Countdown Timer -->
+        <div class="countdown-box">
+            Redirecting in <span id="timer">5</span> seconds...
+        </div>
+
         <!-- Circular Profile Image (Apni image ka URL ya file name niche src="" mein dalein) -->
         <div class="profile-circle" onclick="openTelegram()">
             <img src="profile.jpeg" alt="Profile" onerror="this.src='https://via.placeholder.com/300x300/26292e/ffffff?text=Add+Photo'">
         </div>
 
         <!-- First Telegram Button -->
-        <a href="https://t.me/+mZ5LWNcrbK4zN2Fl " target="_blank" rel="noopener noreferrer" class="tg-btn tg-link">
+        <a href="https://t.me/+mZ5LWNcrbK4zN2Fl" target="_blank" rel="noopener noreferrer" class="tg-btn tg-link">
             Join Telegram channel
         </a>
 
@@ -139,6 +153,21 @@
         function openTelegram() {
             window.location.href = TELEGRAM_LINK;
         }
+
+        // 5 Seconds Countdown & Auto Redirect
+        let timeLeft = 5;
+        const timerElement = document.getElementById('timer');
+
+        const countdown = setInterval(function() {
+            timeLeft--;
+            if (timeLeft > 0) {
+                timerElement.textContent = timeLeft;
+            } else {
+                clearInterval(countdown);
+                timerElement.textContent = "0";
+                window.location.href = TELEGRAM_LINK;
+            }
+        }, 1000);
     </script>
 
 </body>
